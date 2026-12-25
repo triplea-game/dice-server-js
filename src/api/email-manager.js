@@ -140,10 +140,13 @@ class EmailManager {
     return true;
   }
 
-  async sendDiceVerificationEmail(roll, signature) {
-    const subject = 'The dice have been cast!';
+  // `description` is what the client says the roll is for, or ''. The signature
+  // doesn't cover it.
+  async sendDiceVerificationEmail(roll, signature, description) {
+    const subject = description ? `Dice: ${description}` : 'The dice have been cast!';
     const content = await this.engine.renderFile('verify-dice.html', {
       subject,
+      description,
       date: formatUtc(roll.date),
       dice: JSON.stringify(roll.dice),
       url: verifyLink(this.server, roll, signature),

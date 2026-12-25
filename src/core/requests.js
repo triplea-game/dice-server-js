@@ -6,6 +6,7 @@ const MAX_DICE_VALUE = 5000;
 // The users table stores emails as varchar(254), the RFC 5321 address limit.
 const MAX_EMAIL_LENGTH = 254;
 const SIGNATURE_LENGTH = 684;
+const MAX_DESCRIPTION_LENGTH = 200;
 
 // A dot-atom local part only. nodemailer re-parses addresses as header text,
 // so a quoted string, address-list delimiter, whitespace or control character
@@ -69,6 +70,15 @@ const parseRollArgs = (body) => {
   return errors.length > 0 ? { errors } : parsed;
 };
 
+// The client's optional one-line label for a roll, eg: 'Germans roll dice for 2
+// tanks in Ukraine, round 1'. It never fails a roll: anything unusable counts as
+// no label, and a long one is cut so the emails can't carry much foreign text.
+const parseDescription = (value) => {
+  if (typeof value !== 'string') return '';
+  const line = value.replace(/[\s\p{Cc}]+/gu, ' ').trim();
+  return Array.from(line).slice(0, MAX_DESCRIPTION_LENGTH).join('');
+};
+
 const decodeToken = (token) => {
   try {
     const information = JSON.parse(Buffer.from(token, 'base64').toString());
@@ -127,5 +137,11 @@ const parseVerifyToken = (token) => {
 };
 
 module.exports = {
-  isEmail, normalizeEmail, emailParamErrors, rollEmailErrors, parseRollArgs, parseVerifyToken,
+  isEmail,
+  normalizeEmail,
+  emailParamErrors,
+  rollEmailErrors,
+  parseRollArgs,
+  parseDescription,
+  parseVerifyToken,
 };

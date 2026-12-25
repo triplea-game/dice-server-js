@@ -1,8 +1,9 @@
 // Pins what the TripleA game client depends on. The requests mirror
 // MartiDiceRoller.java (triplea repo, game-core ... engine/random/): a
-// form-encoded POST to /api/roll with times, max, email1, email2 and a
-// 'triplea/<version>' User-Agent. The client reads status, result.dice (each
-// die 1..max) and, on failure, errors[] as strings.
+// form-encoded POST to /api/roll with times, max, email1, email2, description
+// (absent in older clients) and a 'triplea/<version>' User-Agent. The client
+// reads status, result.dice (each die 1..max) and, on failure, errors[] as
+// strings.
 const { uniqueEmail, postForm, registerEmail } = require('./stack');
 
 const gameClientHeaders = { 'User-Agent': 'triplea/2.7.14' };
@@ -15,7 +16,11 @@ describe('POST /api/roll as the TripleA game client sends it', () => {
     await registerEmail(player2);
 
     const response = await postForm('/api/roll', {
-      times: '20', max: '6', email1: player1, email2: player2,
+      times: '20',
+      max: '6',
+      email1: player1,
+      email2: player2,
+      description: 'Germans roll dice for 20 infantry in Ukraine, round 1',
     }, gameClientHeaders);
     const body = await response.json();
 

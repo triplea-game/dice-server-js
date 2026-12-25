@@ -1,5 +1,8 @@
 {% layout 'base' %}
 <h1>The dice have been cast!</h1>
+{%- if description != '' %}
+<p>Roll: {{ description }}</p>
+{%- endif %}
 <p>Roll-Time: {{ date }}</p>
 <p>Results: {{ dice }}</p>
 <br>

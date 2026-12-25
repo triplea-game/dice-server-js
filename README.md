@@ -98,6 +98,8 @@ On Error:
       - `times` Integer. Specifies how many dice should be rolled, must be <= 100.
       - `email1` String. The first email to send the notification email to. This email needs to be registered.
       - `email2` String. The second email to send the notification to. This email needs to be registered.
+   - Optional Parameters (POST Body, urlencoded):
+      - `description` String. What the roll is for, shown in the subject and body of the email. Cut to 200 characters; not covered by the signature.
    - Generates `times` random numbers with a value in `[1, max]`.
    - Result
       - `dice` Integer Array: An array of the rolled dice.

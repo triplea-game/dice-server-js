@@ -1,5 +1,6 @@
 const {
-  isEmail, normalizeEmail, emailParamErrors, rollEmailErrors, parseRollArgs, parseVerifyToken,
+  isEmail, normalizeEmail, emailParamErrors, rollEmailErrors, parseRollArgs, parseDescription,
+  parseVerifyToken,
 } = require('../../src/core/requests');
 
 const toToken = (properties) => Buffer.from(JSON.stringify(properties)).toString('base64');
@@ -203,6 +204,21 @@ describe('parseRollArgs', () => {
     expect(parseRollArgs({})).toEqual({
       errors: ['Parameter max is not defined', 'Parameter times is not defined'],
     });
+  });
+});
+
+describe('parseDescription', () => {
+  it('returns an empty string for a missing or non-string value', () => {
+    expect(parseDescription(undefined)).toBe('');
+    expect(parseDescription(['a', 'b'])).toBe('');
+  });
+
+  it('joins lines, so the value is safe in a mail subject', () => {
+    expect(parseDescription(' Germans roll\r\nBcc: x@example.com\t')).toBe('Germans roll Bcc: x@example.com');
+  });
+
+  it('cuts after 200 characters without splitting an emoji', () => {
+    expect(parseDescription('\u{1F3B2}'.repeat(201))).toBe('\u{1F3B2}'.repeat(200));
   });
 });
 

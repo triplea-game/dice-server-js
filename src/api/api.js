@@ -1,5 +1,6 @@
 const {
-  normalizeEmail, emailParamErrors, rollEmailErrors, parseRollArgs, parseVerifyToken,
+  normalizeEmail, emailParamErrors, rollEmailErrors, parseRollArgs, parseDescription,
+  parseVerifyToken,
 } = require('../core/requests');
 const { mailFailure } = require('../core/mail-failure');
 
@@ -68,7 +69,11 @@ module.exports = (router, {
     const signature = await validator.sign(roll);
     // Fail closed: a roll not emailed to both players is not a roll.
     try {
-      await emailManager.sendDiceVerificationEmail(roll, signature);
+      await emailManager.sendDiceVerificationEmail(
+        roll,
+        signature,
+        parseDescription(req.body.description),
+      );
     } catch (err) {
       rejectMailFailure(res, err, 'roll');
       return;

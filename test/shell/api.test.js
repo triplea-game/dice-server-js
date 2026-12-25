@@ -172,6 +172,31 @@ describe('POST /api/roll', () => {
     expect(transport.sent[0].html).toContain('http://dice.test/verify?token=');
   });
 
+  it('names the roll in the email subject and body when the client describes it', async () => {
+    const transport = new RecordingTransport();
+    const url = await startApp({ users: new InMemoryUsers(['a@example.com', 'b@example.com']), transport });
+
+    const response = await postForm(`${url}/api/roll`, {
+      max: '6', times: '3', email1: 'a@example.com', email2: 'b@example.com', description: 'Germans roll dice for 3 <b>tanks</b> in Ukraine, round 2',
+    });
+
+    expect(response.status).toBe(200);
+    expect(transport.sent[0].subject).toBe('Dice: Germans roll dice for 3 <b>tanks</b> in Ukraine, round 2');
+    expect(transport.sent[0].html).toContain('<p>Roll: Germans roll dice for 3 &lt;b&gt;tanks&lt;/b&gt; in Ukraine, round 2</p>');
+  });
+
+  it('emails the generic subject and no roll line when the client sends no description', async () => {
+    const transport = new RecordingTransport();
+    const url = await startApp({ users: new InMemoryUsers(['a@example.com', 'b@example.com']), transport });
+
+    await postForm(`${url}/api/roll`, {
+      max: '6', times: '3', email1: 'a@example.com', email2: 'b@example.com',
+    });
+
+    expect(transport.sent[0].subject).toBe('The dice have been cast!');
+    expect(transport.sent[0].html).not.toContain('<p>Roll:');
+  });
+
   // The users table may hold an address emailPattern refuses, eg: this one,
   // which nodemailer reads as y@evil.com.
   it('rejects with 422 a registered address with a quoted local part, without sending mail', async () => {
