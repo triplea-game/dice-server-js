@@ -45,7 +45,7 @@ describe('errorResponse', () => {
     });
 
     expect(errorResponse(err)).toEqual({
-      status: 415, errors: ['The request body uses an unsupported Content-Encoding; use gzip, deflate, br, or none.'],
+      status: 415, errors: ['The request body uses an unsupported Content-Encoding; use gzip, deflate, br, zstd, or none.'],
     });
   });
 

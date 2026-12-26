@@ -13,7 +13,8 @@ const clientFaults = {
   // UTF-8 is the one charset both express.json() and express.urlencoded() accept.
   'charset.unsupported': 'The request body uses an unsupported charset; send it as UTF-8.',
   // Mirrors the decoders in body-parser's lib/read.js; update if that set changes.
-  'encoding.unsupported': 'The request body uses an unsupported Content-Encoding; use gzip, deflate, br, or none.',
+  // zstd needs Node 22.15+, which the Dockerfile's node:22 has.
+  'encoding.unsupported': 'The request body uses an unsupported Content-Encoding; use gzip, deflate, br, zstd, or none.',
 };
 
 const errorResponse = (err) => {
