@@ -214,7 +214,24 @@ describe('parseDescription', () => {
   });
 
   it('joins lines, so the value is safe in a mail subject', () => {
-    expect(parseDescription(' Germans roll\r\nBcc: x@example.com\t')).toBe('Germans roll Bcc: x@example.com');
+    expect(parseDescription(' Germans roll\r\nBcc: x@example.com\t')).toBe('Germans roll Bcc: x@example. com');
+  });
+
+  it.each([
+    ['a web address', 'claim at https://evil.example/login', 'claim at https: / /evil. example/login'],
+    ['a bare domain', 'www.evil.co.uk', 'www. evil. co. uk'],
+    ['an IP address', '//192.0.2.1', '/ /192. 0. 2. 1'],
+    ['a mail address', 'mailto:x@evil.example', 'mailto: x@evil. example'],
+    ['a mail-header encoded word', '=?utf-8?B?ZXZpbC5jb20=?=', '= ?utf-8?B?ZXZpbC5jb20= ?='],
+    ['text-direction and zero-width characters', 'evil\u202Emoc.\u200Bexe', 'evil moc. exe'],
+  ])('breaks up %s, so mail clients show plain text', (_, description, expected) => {
+    expect(parseDescription(description)).toBe(expected);
+  });
+
+  it('leaves abbreviated map names alone', () => {
+    const description = 'Russians roll dice for 2 infantry in Yakut S.S.R., round 1';
+
+    expect(parseDescription(description)).toBe(description);
   });
 
   it('cuts after 200 characters without splitting an emoji', () => {

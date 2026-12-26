@@ -70,12 +70,17 @@ const parseRollArgs = (body) => {
   return errors.length > 0 ? { errors } : parsed;
 };
 
+// Matches where a space stops a mail client from making a link ('evil.com',
+// 'https://...') or decoding hidden text ('=?utf-8?...'). Leaves 'S.S.R.' alone.
+const LINK_JOINT = /[:=](?=\S)|\/(?=\/)|\.(?=\d|[^\s.]{2})/gu;
+
 // The client's optional one-line label for a roll, eg: 'Germans roll dice for 2
-// tanks in Ukraine, round 1'. It never fails a roll: anything unusable counts as
-// no label, and a long one is cut so the emails can't carry much foreign text.
+// tanks in Ukraine, round 1'. Anyone can call the API, so the label must not
+// carry a clickable link or invisible characters. It never fails a roll: anything
+// unusable counts as no label, and a long one is cut.
 const parseDescription = (value) => {
   if (typeof value !== 'string') return '';
-  const line = value.replace(/[\s\p{Cc}]+/gu, ' ').trim();
+  const line = value.replace(/[\s\p{Cc}\p{Cf}]+/gu, ' ').replace(LINK_JOINT, '$& ').trim();
   return Array.from(line).slice(0, MAX_DESCRIPTION_LENGTH).join('');
 };
 
