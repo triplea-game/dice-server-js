@@ -1900,10 +1900,10 @@ eslint-plugin-import@^2.32.0:
     string.prototype.trimend "^1.0.9"
     tsconfig-paths "^3.15.0"
 
-eslint-plugin-jest@^29.18.3:
-  version "29.18.3"
-  resolved "https://registry.yarnpkg.com/eslint-plugin-jest/-/eslint-plugin-jest-29.18.3.tgz#4e8d8873147a743fc6c919cfcfaa9e1a489eb2d6"
-  integrity sha512-XO6gTY6cy2u3/loe9efN1g5bvJ95nBZZQGCmQDh1wNetHeLIpmNUxAlqNR4w/KZZgv2iV5EdfdV37XvQCBlK1w==
+eslint-plugin-jest@^29.18.14:
+  version "29.18.14"
+  resolved "https://registry.yarnpkg.com/eslint-plugin-jest/-/eslint-plugin-jest-29.18.14.tgz#0ae9789b6065ede88326247474e7891920cc5569"
+  integrity sha512-7bStHRD9gWiGFPrGh4JxQ9A1xxAuuUU3/60rfEUJETWeuwFQVmJYAaDHaLPFVThMv0offi9ks29k8zrUQKuB6w==
   dependencies:
     "@typescript-eslint/utils" "^8.0.0"
 
@@ -3180,10 +3180,10 @@ lines-and-columns@^1.1.6:
   resolved "https://registry.npmjs.org/lines-and-columns/-/lines-and-columns-1.2.4.tgz"
   integrity sha512-7ylylesZQ/PV29jhEDl3Ufjo6ZX7gCqJr5F7PKrqc93v7fzSymt1BpwEU8nAUXs8qzzvqhbjhK5QZg6Mt/HkBg==
 
-liquidjs@^10.31.1:
-  version "10.31.1"
-  resolved "https://registry.yarnpkg.com/liquidjs/-/liquidjs-10.31.1.tgz#c81a4389d4add6965c1fb5413ae061e9551b0c5f"
-  integrity sha512-JALKucOUATIZIkG17NVL/bVwuzpuWP99JJpjUAwJuzJJJ32oOOV6+VXCDbamdkzWX432ajXnPo3aXl9fAS6Zwg==
+liquidjs@^10.31.2:
+  version "10.31.2"
+  resolved "https://registry.yarnpkg.com/liquidjs/-/liquidjs-10.31.2.tgz#82f11409961bd4ed4f1de9cac57417ea6d52bd03"
+  integrity sha512-lF2lYLO7N3VwYmaPiKnrsK05KRuBjOt+LnUC/Old5E6vLFXyMzTq2sNUQjfGa15r82wq7DtmmZgxMhBBsGrZnw==
   dependencies:
     commander "^10.0.0"
 

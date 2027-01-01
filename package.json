@@ -15,7 +15,7 @@
   "license": "AGPL-3.0-or-later",
   "dependencies": {
     "express": "^5.3.0",
-    "liquidjs": "^10.31.1",
+    "liquidjs": "^10.31.2",
     "nconf": "^0.13.0",
     "nodemailer": "^10.6.10",
     "pg-promise": "^12.9.0",
@@ -25,7 +25,7 @@
     "eslint": "^8.57.1",
     "eslint-config-airbnb-base": "^15.0.0",
     "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-jest": "^29.18.3",
+    "eslint-plugin-jest": "^29.18.14",
     "jest": "^30.5.2"
   }
 }
